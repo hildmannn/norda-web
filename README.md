@@ -9,7 +9,7 @@ Hecha con [Astro](https://astro.build) (sitio estático) a partir del diseño de
 
 ```bash
 npm install
-npm run dev      # http://localhost:4321/norda-web
+npm run dev      # http://localhost:4321
 npm run build    # genera dist/
 ```
 
