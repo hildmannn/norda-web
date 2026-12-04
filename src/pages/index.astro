@@ -293,19 +293,28 @@ const WA_CONSULTA = wa('Hola Norda! Quiero hacer una consulta.');
         <h2 class="h2">Hablás con <span class="nowrap"><Highlight>personas</Highlight>,</span> no con un call center.</h2>
         <p class="lead" style="max-width:560px">Somos un equipo chico de Río Cuarto. Cuando nos escribís, te contesta alguien que conoce tu proyecto por su nombre.</p>
       </div>
-      <div class="grid-auto" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))" data-reveal>
-        {TEAM.map((p) => (
-          <article class="team-card lift">
-            <Placeholder label={p.ph} alt={p.alt} />
-            <div class="team-txt">
-              <div class="stack" style="gap:4px">
-                <h3>{p.name}</h3>
-                <span class="team-role">{p.role}</span>
-              </div>
-              <p class="team-quote">“{p.quote}”</p>
-            </div>
-          </article>
-        ))}
+      <div class="call-grid" data-reveal>
+        {TEAM.flatMap((p, i) => {
+          const tile = (
+            <figure class:list={['call-tile', p.speaking && 'is-speaking']}>
+              {p.photo
+                ? <img src={BASE + p.photo} alt={`${p.name}, ${p.role} de Norda`} loading="lazy" decoding="async" width="640" height="640" />
+                : <Placeholder label={`FOTO ${p.name.toUpperCase()}`} alt={`${p.name}, ${p.role} de Norda`} tone="lima" />}
+              {p.speaking && <span class="call-badge call-badge-lima" aria-hidden="true"><Icon name="audio-lines" size={16} /></span>}
+              <figcaption class="call-name"><strong>{p.name}</strong><span class="call-sep"> ~ </span><span class="call-role">{p.role}</span></figcaption>
+            </figure>
+          );
+          return i === 4
+            ? [
+                <div class="call-tile call-you">
+                  <span class="call-badge" aria-hidden="true"><Icon name="video-off" size={16} /></span>
+                  <span class="call-you-avatar" aria-hidden="true"><Icon name="user" size={30} /></span>
+                  <span class="call-you-label">Vos</span>
+                </div>,
+                tile,
+              ]
+            : [tile];
+        })}
       </div>
       <div class="values">
         <span class="values-label">Lo que nos importa:</span>

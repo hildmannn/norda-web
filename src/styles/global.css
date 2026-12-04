@@ -334,12 +334,29 @@ a:focus-visible,button:focus-visible,select:focus-visible{outline:none;box-shado
 .proj-card h3{font-family:var(--font-display);font-weight:700;font-size:22px;letter-spacing:-0.015em}
 
 /* ─── Nosotros ─── */
-.team-card{display:flex;flex-direction:column;gap:20px;padding:12px 12px 28px;border-radius:28px;background:var(--crema-50)}
-.team-card .ph{aspect-ratio:4/4.2;border-radius:22px}
-.team-txt{display:flex;flex-direction:column;gap:14px;padding:0 16px}
-.team-txt h3{font-family:var(--font-display);font-weight:700;font-size:26px;letter-spacing:-0.02em}
-.team-role{font-size:15px;font-weight:600;color:var(--tinta-700)}
-.team-quote{padding-top:14px;border-top:1px solid var(--crema-200);font-size:17px;line-height:1.5;text-wrap:pretty}
+.call-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.4vw,16px);max-width:960px;width:100%;margin:0 auto}
+.call-tile{position:relative;margin:0;aspect-ratio:1.12/1;border-radius:22px;overflow:hidden;background:var(--crema-100)}
+.call-tile img,.call-tile .ph{width:100%;height:100%;object-fit:cover;display:flex}
+.call-tile.is-speaking{box-shadow:inset 0 0 0 4px var(--lima-300)}
+.call-tile.is-speaking .ph{border-radius:22px;box-shadow:inset 0 0 0 4px var(--lima-300)}
+.call-name{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);padding:6px 12px;border-radius:999px;background:var(--crema-0);font-size:14px;line-height:1.3;color:var(--tinta-800);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:var(--shadow-xs)}
+.call-name strong{color:var(--tinta-900);font-weight:700}
+.call-badge{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:34px;height:34px;border-radius:999px;background:var(--crema-0);color:var(--tinta-800)}
+.call-badge-lima{background:var(--lima-300);color:var(--tinta-900)}
+.call-you{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:var(--lima-100);box-shadow:inset 0 0 0 3px var(--lima-300)}
+.call-you .call-badge{background:transparent}
+.call-you-avatar{display:grid;place-items:center;width:72px;height:72px;border-radius:999px;background:var(--lima-300);color:var(--tinta-900)}
+.call-you-label{font-family:var(--font-display);font-weight:700;font-size:22px;color:var(--tinta-900)}
+@media (max-width:640px){
+  .call-grid{grid-template-columns:repeat(2,1fr)}
+  .call-tile{aspect-ratio:1/1;border-radius:18px}
+  .call-you{grid-column:1/-1;aspect-ratio:auto;padding:22px 0;flex-direction:row}
+  .call-you-avatar{width:52px;height:52px}
+  .call-name{left:8px;bottom:8px;max-width:calc(100% - 16px);padding:6px 11px;border-radius:14px;font-size:12px;white-space:normal}
+  .call-name strong,.call-role{display:block}
+  .call-sep{display:none}
+  .call-badge{top:8px;right:8px;width:28px;height:28px}
+}
 .values{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .values-label{font-size:15px;font-weight:600;color:var(--tinta-700);margin-right:6px}
 .value{display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:var(--lima-200);font-size:16px;font-weight:700}

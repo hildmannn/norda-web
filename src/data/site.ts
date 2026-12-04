@@ -75,10 +75,16 @@ export const PROJECTS = [1, 2, 3].map((i) => ({
   alt: `Foto del proyecto ${i}: [describir negocio y web]`,
 }));
 
-export const TEAM = [
-  { name: 'Valentín', role: 'Fundador y desarrollador', ph: 'FOTO VALENTÍN', alt: 'Retrato de Valentín, fundador y desarrollador de Norda, con luz natural', quote: 'Me encanta entender cómo funciona cada negocio y armar algo que de verdad le simplifique el día.' },
-  { name: 'Nico', role: 'Ventas y atención a clientes', ph: 'FOTO NICO', alt: 'Retrato de Nico, de ventas y atención a clientes de Norda, sonriendo', quote: 'Soy el que te contesta el WhatsApp. Si tenés una duda, por chiquita que sea, preguntame.' },
-  { name: 'Zoe', role: 'Comunidad y redes', ph: 'FOTO ZOE', alt: 'Retrato de Zoe, de comunidad y redes de Norda, en el estudio', quote: 'Cuento lo que hacemos y festejo cada negocio que crece con nosotros.' },
+// Orden de la grilla tipo videollamada (3×3): la tarjeta "Vos" va en el centro, después de los primeros 4.
+export const TEAM: { name: string; role: string; photo?: string; speaking?: boolean }[] = [
+  { name: 'Valentín', role: 'Fundador y CEO', speaking: true },
+  { name: 'Nico', role: 'Closer de ventas', photo: 'img/equipo/nico.webp' },
+  { name: 'Zoe', role: 'Community Manager', photo: 'img/equipo/zoe.webp' },
+  { name: 'Fede', role: 'Dev', photo: 'img/equipo/fede.webp' },
+  { name: 'Tomi', role: 'Dev', photo: 'img/equipo/tomi.webp' },
+  { name: 'Cami', role: 'Diseño', photo: 'img/equipo/cami.webp' },
+  { name: 'Benja', role: 'Edición de video', photo: 'img/equipo/benja.webp' },
+  { name: 'Caro', role: 'RRHH', photo: 'img/equipo/caro.webp' },
 ];
 
 export const FAQS: [string, string][] = [
